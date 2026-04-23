@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>농사도 과학이다 — 해남 퍼머컬쳐 디자인학교 현장실습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: #8A6E2F;
+    --bg: #0C0C0C;
+    --surface: #141414;
+    --surface2: #1C1C1C;
+    --text: #F0EDE6;
+    --text-dim: #8A8580;
+    --text-muted: #4A4640;
+    --serif: 'Noto Serif KR', Georgia, serif;
+    --sans: 'Noto Sans KR', sans-serif;
+    --card-w: 420px;
+    --card-h: 100svh;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* ── Layout ── */
+  .stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+  }
+
+  .viewer {
+    position: relative;
+    width: min(var(--card-w), 100vw);
+    height: min(var(--card-h), 100svh);
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+    will-change: transform;
+  }
+
+  /* ── Card Base ── */
+  .card {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.8s ease;
+  }
+  .card:hover .card-bg { transform: scale(1.02); }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .card-body {
+    position: relative;
+    z-index: 2;
+    padding: 36px 32px;
+  }
+
+  /* ── Gold rule ── */
+  .gold-rule {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .gold-rule.center { margin: 0 auto 20px; }
+
+  /* ── Tags ── */
+  .tag {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  /* ── Typography ── */
+  .display-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  .display-title em {
+    font-style: normal;
+    color: var(--gold-light);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(20px, 6vw, 26px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .body-text {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(240, 237, 230, 0.78);
+    margin-bottom: 0;
+  }
+
+  .caption {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    margin-top: 12px;
+  }
+
+  .quote-text {
+    font-family: var(--serif);
+    font-size: clamp(16px, 4.5vw, 20px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .quote-attr {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-top: 14px;
+  }
+
+  /* ────────────────────────────────────────────
+     CARD 0 — Cover
+  ──────────────────────────────────────────── */
+  .card-cover .card-bg {
+    background-image: url('https://postfiles.pstatic.net/MjAyNjA0MjFfNTYg/MDAxNzc2NzUwODQ2NDM3.X9cXkZ2axNRlg7BDWhzkOfp9y-kbUnoaj_NI82PiGpEg.WfnkuBLdcjLKIPpTfR06yTEjmV0JSyiWT24CQGlpkU8g.JPEG/%ED%95%B4%EB%82%A8%EA%B5%B0%EB%86%8D%EC%96%B4%EC%B4%8C%ED%98%91%EC%95%BD%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0_%EC%82%AC%EC%A7%84_20260312_1.jpg?type=w773');
+  }
+
+  .card-cover .card-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.12) 0%,
+      rgba(0,0,0,0.05) 30%,
+      rgba(0,0,0,0.55) 65%,
+      rgba(0,0,0,0.92) 100%
+    );
+  }
+
+  .cover-eyebrow {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .cover-issue {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: rgba(201, 168, 76, 0.7);
+    text-transform: uppercase;
+    z-index: 3;
+  }
+
+  .cover-logo {
+    position: absolute;
+    top: 26px;
+    left: 28px;
+    z-index: 3;
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--gold-dim);
+    padding-bottom: 4px;
+  }
+
+  /* ────────────────────────────────────────────
+     CARD 1 — Intro Quote
+  ──────────────────────────────────────────── */
+  .card-quote {
+    background: var(--surface);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .card-quote .card-body {
+    padding: 48px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .quote-number {
+    font-family: var(--serif);
+    font-size: 80px;
+    font-weight: 900;
+    color: rgba(201, 168, 76, 0.08);
+    line-height: 1;
+    margin-bottom: -20px;
+    user-select: none;
+  }
+
+  /* ────────────────────────────────────────────
+     CARD 2 — Section with image top
+  ──────────────────────────────────────────── */
+  .card-split {
+    flex-direction: column;
+    justify-content: flex-start;
+    background: var(--bg);
+  }
+
+  .split-image {
+    flex: 0 0 52%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+
+  .split-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+  }
+
+  .split-content {
+    flex: 1;
+    padding: 24px 30px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* ────────────────────────────────────────────
+     CARD 3 — Full bleed with text overlay
+  ──────────────────────────────────────────── */
+  .card-fullbleed .card-overlay {
+    background: linear-gradient(
+      160deg,
+      rgba(0,0,0,0.8) 0%,
+      rgba(0,0,0,0.3) 50%,
+      rgba(0,0,0,0.7) 100%
+    );
+  }
+
+  .card-fullbleed .card-body {
+    padding: 40px 32px;
+  }
+
+  /* ────────────────────────────────────────────
+     CARD 4 — Dark surface, list style
+  ──────────────────────────────────────────── */
+  .card-dark {
+    background: var(--surface);
+    justify-content: center;
+  }
+
+  .card-dark .card-body {
+    padding: 44px 32px;
+  }
+
+  .item-list {
+    list-style: none;
+    margin-top: 20px;
+  }
+
+  .item-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.12);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(240, 237, 230, 0.75);
+  }
+
+  .item-list li:last-child { border-bottom: none; }
+
+  .item-list li .num {
+    font-family: var(--serif);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    padding-top: 3px;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+
+  /* ────────────────────────────────────────────
+     CARD 5 — Highlight stat / big number
+  ──────────────────────────────────────────── */
+  .card-stat {
+    background: var(--bg);
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .card-stat .stat-image {
+    flex: 0 0 48%;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .stat-block {
+    padding: 28px 30px 36px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .big-stat {
+    font-family: var(--serif);
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  /* ────────────────────────────────────────────
+     CARD 6 — Photo grid style
+  ──────────────────────────────────────────── */
+  .card-grid {
+    background: var(--bg);
+    justify-content: flex-start;
+    flex-direction: column;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    height: 52%;
+    flex-shrink: 0;
+  }
+
+  .photo-grid .photo-cell {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .photo-grid .photo-cell:first-child {
+    grid-column: 1 / -1;
+    height: 55%;
+  }
+
+  .grid-content {
+    padding: 22px 30px 32px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* ────────────────────────────────────────────
+     CLOSING CARD
+  ──────────────────────────────────────────── */
+  .card-closing {
+    background: var(--surface);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .card-closing .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 48px 36px;
+  }
+
+  .closing-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .closing-sub {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .closing-divider {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+
+  .closing-title {
+    font-family: var(--serif);
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  .closing-desc {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(240, 237, 230, 0.6);
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .closing-hashtag {
+    margin-top: 32px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--gold-dim);
+  }
+
+  /* ────────────────────────────────────────────
+     Navigation
+  ──────────────────────────────────────────── */
+  .nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: 16px 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+  }
+
+  .nav-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(201, 168, 76, 0.28);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    width: 18px;
+    border-radius: 3px;
+  }
+
+  .nav-arrows {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(201, 168, 76, 0.12);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .nav-btn:hover {
+    background: rgba(201, 168, 76, 0.22);
+    border-color: var(--gold);
+  }
+
+  .nav-btn svg { width: 14px; height: 14px; }
+
+  .progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+    z-index: 10;
+  }
+
+  /* Swipe hint */
+  .swipe-hint {
+    position: absolute;
+    bottom: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: rgba(201, 168, 76, 0.45);
+    text-transform: uppercase;
+    animation: fadeHint 3s ease 1.5s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeHint {
+    0% { opacity: 0; transform: translateX(-50%) translateY(4px); }
+    20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Gold border accent on cards */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    z-index: 5;
+    opacity: 0.4;
+  }
+  .card-cover::before { opacity: 0.6; }
+
+  /* Card number */
+  .card-num {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(201, 168, 76, 0.5);
+    z-index: 5;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 440px) {
+    .display-title { font-size: 26px; }
+    .section-title { font-size: 19px; }
+    .card-body { padding: 28px 24px; }
+    .split-content { padding: 20px 24px 28px; }
+    .grid-content { padding: 18px 24px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="viewer" id="viewer">
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="swipe-hint">← 스와이프 →</div>
+
+    <div class="track" id="track">
+
+      <!-- ══ CARD 0 · COVER ══ -->
+      <div class="card card-cover">
+        <div class="card-bg"></div>
+        <div class="card-overlay"></div>
+        <div class="cover-logo">해남군 농어촌협약지원센터</div>
+        <div class="cover-issue">2026. 03</div>
+        <div class="card-body">
+          <div class="cover-eyebrow">현장 르포 · Field Report</div>
+          <div class="display-title">"농사도<br><em>과학이다!</em>"</div>
+          <div class="body-text" style="font-size:12.5px; line-height:1.7;">
+            해남 퍼머컬쳐 디자인학교<br>봄 현장실습의 기록
+          </div>
+          <div class="caption">삼산면 목신의 숲 · 2026년 3월</div>
+        </div>
+      </div>
+
+      <!-- ══ CARD 1 · QUOTE ══ -->
+      <div class="card card-quote">
+        <div class="card-num">01 / 08</div>
+        <div class="card-body">
+          <div class="gold-rule center"></div>
+          <div class="quote-text">
+            "가을에는 꽃으로<br>
+            봄에는 나물로<br>
+            겨울에는 약으로<br><br>
+            작은 마당에도 있는<br>
+            반 그늘, 언덕, 양지—<br>
+            땅에 맞추어 옮겨준다."
+          </div>
+          <div class="quote-attr">— 퍼머컬쳐 디자인의 철학</div>
+        </div>
+      </div>
+
+      <!-- ══ CARD 2 · INTRO ══ -->
+      <div class="card card-split">
+        <div class="split-image" style="background-image: url('https://postfiles.pstatic.net/MjAyNjA0MjFfMjg1/MDAxNzc2NzUwODQ2NDQy.6kxjTTrQjSlfKMbvTYGJMRvJO4MSbEU0eW3mR3Dbba8g.MkuiJEehYs7RTXhPRmfWz6yvHaME2jeLxTI1Q7CZEFQg.JPEG/%ED%95%B4%EB%82%A8%EA%B5%B0%EB%86%8D%EC%96%B4%EC%B4%8C%ED%98%91%EC%95%BD%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0_%EC%82%AC%EC%A7%84_20260312_2.jpg?type=w773');"></div>
+        <div class="split-content">
+          <div class="card-num">02 / 08</div>
+          <div class="tag">프로그램 소개</div>
+          <div class="gold-rule"></div>
+          <div class="section-title">봄의 땅을<br>깨우다</div>
+          <div class="body-text">
+            해남군 후원으로 농어촌협약지원센터가 3월 한 달, 삼산면 <strong style="color:var(--gold-light); font-weight:500;">목신의 숲</strong>에서 진행하는 퍼머컬쳐 디자인학교. 변덕스러운 기온 속, 자고 있던 개구리와 지렁이를 깨우는 실습이 시작됐다.
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CARD 3 · FULLBLEED ══ -->
+      <div class="card card-fullbleed">
+        <div class="card-bg" style="background-image: url('https://postfiles.pstatic.net/MjAyNjA0MjFfMiAg/MDAxNzc2NzUwODQ2NDM2.0r2_l8-Df0V5XSPGL1naG8t1ZIth8OUf9_1uFce3axIg.fPh3t_ev44eruCRTqE7mwjlqBFJyUawyjp50GPfd_v8g.JPEG/%ED%95%B4%EB%82%A8%EA%B5%B0%EB%86%8D%EC%96%B4%EC%B4%8C%ED%98%91%EC%95%BD%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0_%EC%82%AC%EC%A7%84_20260312_3.jpg?type=w773');"></div>
+        <div class="card-overlay" style="background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.2) 100%);"></div>
+        <div class="card-num">03 / 08</div>
+        <div class="card-body">
+          <div class="tag">텃밭 조성</div>
+          <div class="gold-rule"></div>
+          <div class="section-title">세 가지 텃밭,<br>하나의 철학</div>
+          <div class="body-text">
+            나선형 <strong style="color:var(--gold-light); font-weight:500;">스파이럴 화단</strong>, 원형 <strong style="color:var(--gold-light); font-weight:500;">키홀 텃밭</strong>, 그리고 큰 나뭇잎을 형상화한 <strong style="color:var(--gold-light); font-weight:500;">잎맥텃밭</strong>. 예리하게 수평을 맞추며 밭을 다듬는 수강생들의 손끝에서 자연의 패턴이 살아난다.
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CARD 4 · DARK LIST ══ -->
+      <div class="card card-dark">
+        <div class="card-num">04 / 08</div>
+        <div class="card-body">
+          <div class="tag">수강생 구성</div>
+          <div class="gold-rule"></div>
+          <div class="section-title">다양한 사람,<br>같은 땅 위에서</div>
+          <ul class="item-list">
+            <li><span class="num">01</span> 공예하던 언니의 날카로운 손길</li>
+            <li><span class="num">02</span> 작업복 입고 온 예비군</li>
+            <li><span class="num">03</span> 아기 등원 후 달려온 엄마</li>
+            <li><span class="num">04</span> 기계보다 손이 나은 귀농귀촌인</li>
+          </ul>
+          <div class="body-text" style="margin-top:18px; font-size:12.5px;">
+            서로를 격려하며 함께 땅을 일구는 공동체. 퍼머컬쳐는 사람을 잇는다.
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CARD 5 · STAT + IMAGE ══ -->
+      <div class="card card-stat" style="flex-direction:column;">
+        <div class="split-image" style="background-image: url('https://postfiles.pstatic.net/MjAyNjA0MjFfMzYg/MDAxNzc2NzUwODQ2OTQx.xwlv8Uzd1iiiep6J3e98LfpuZxQuPDZoaI6xQnUF_EYg.uzqZn5tdtBAFbR7M0XaH3aMyAaLOdLKhz2vrLpLThbkg.JPEG/%ED%95%B4%EB%82%A8%EA%B5%B0%EB%86%8D%EC%96%B4%EC%B4%8C%ED%98%91%EC%95%BD%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0_%EC%82%AC%EC%A7%84_20260312_6.jpg?type=w773'); flex: 0 0 50%;"></div>
+        <div class="stat-block">
+          <div class="card-num">05 / 08</div>
+          <div class="tag">퍼머컬쳐의 가치</div>
+          <div class="gold-rule"></div>
+          <div class="section-title">불확실성을 줄이고<br>시너지를 만든다</div>
+          <div class="body-text">
+            텃밭을 조성하는 것은 단순한 농사가 아니다. 자연이 스스로 동작할 수 있는 기반을 만드는 과정—그것이 퍼머컬쳐 실습의 본질이다.
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CARD 6 · PHOTO GRID ══ -->
+      <div class="card card-grid">
+        <div class="card-num">06 / 08</div>
+        <div class="photo-grid" style="height:52%;">
+          <div class="photo-cell" style="background-image: url('https://postfiles.pstatic.net/MjAyNjA0MjFfMTQ3/MDAxNzc2NzUwODQ2OTQ3.4t73g32PuD0kHdaIJw_SGaacuDOAk3q3X1b-pOsTqAMg.DCPfczc9-n4vV99tesQf6aVkwWldvDttZaVSUVppt6wg.JPEG/%ED%95%B4%EB%82%A8%EA%B5%B0%EB%86%8D%EC%96%B4%EC%B4%8C%ED%98%91%EC%95%BD%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0_%EC%82%AC%EC%A7%84_20260312_7.jpg?type=w773');"></div>
+          <div class="photo-cell" style="background-image: url('https://postfiles.pstatic.net/MjAyNjA0MjFfMjAg/MDAxNzc2NzUwODQ2NDIz.CDzYO0hIGz2sbuizJ_htBVukGC59MIdaYvdJpadg2Uog._Jj2P5QwCU91-5DFYjCVwGSb-aidGMuVKMonxkzQqIsg.JPEG/%ED%95%B4%EB%82%A8%EA%B5%B0%EB%86%8D%EC%96%B4%EC%B4%8C%ED%98%91%EC%95%BD%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0_%EC%82%AC%EC%A7%84_20260312_8.jpg?type=w773');"></div>
+          <div class="photo-cell" style="background-image: url('https://postfiles.pstatic.net/MjAyNjA0MjFfMjU4/MDAxNzc2NzUwODQ2NDI2.PKaGwCpY9oKI9zIjoiFsmVldBuJF6pld2_-VZifEGwUg.ZJ8PUcLnqjdmIeI8d2m_qfErHVK5PnHDKnZTU9wogREg.JPEG/%ED%95%B4%EB%82%A8%EA%B5%B0%EB%86%8D%EC%96%B4%EC%B4%8C%ED%98%91%EC%95%BD%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0_%EC%82%AC%EC%A7%84_20260312_9.jpg?type=w773');"></div>
+        </div>
+        <div class="grid-content">
+          <div class="tag">다음 실습</div>
+          <div class="gold-rule"></div>
+          <div class="section-title">해남형 퍼머컬쳐를<br>완성할 시간</div>
+          <div class="body-text">
+            다음 실습에서는 자생식재를 심어 <strong style="color:var(--gold-light); font-weight:500;">해남만의 퍼머컬쳐</strong>를 완성해 간다. 땅의 이야기를 가장 잘 아는 사람들이 만드는 농업의 미래.
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ CARD 7 · CLOSING ══ -->
+      <div class="card card-closing">
+        <div class="card-num">07 / 08</div>
+        <div class="card-body">
+          <div class="closing-logo">해남군</div>
+          <div class="closing-sub">농어촌협약지원센터</div>
+          <div class="closing-divider"></div>
+          <div class="gold-rule center"></div>
+          <div class="closing-title">자연과 사람이 함께<br>지속 가능한 농업을 만든다</div>
+          <div class="closing-desc">
+            퍼머컬쳐 디자인학교는 해남군의 농촌이 스스로 회복하고 성장할 수 있는 생태계를 만들어가는 프로젝트입니다.
+          </div>
+          <div class="closing-hashtag">
+            #해남퍼머컬쳐 &nbsp;·&nbsp; #농어촌협약 &nbsp;·&nbsp; #지속가능농업
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /track -->
+
+    <!-- Nav -->
+    <div class="nav">
+      <div class="nav-dots" id="dots"></div>
+      <div class="nav-arrows">
+        <button class="nav-btn" id="prevBtn" aria-label="이전">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="nav-btn" id="nextBtn" aria-label="다음">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const track = document.getElementById('track');
+  const dotsEl = document.getElementById('dots');
+  const progressBar = document.getElementById('progressBar');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const cards = track.querySelectorAll('.card');
+  const total = cards.length;
+  let current = 0;
+
+  // Build dots
+  cards.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    current = Math.max(0, Math.min(n, total - 1));
+    track.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    progressBar.style.width = ((current + 1) / total * 100) + '%';
+    prevBtn.style.opacity = current === 0 ? '0.3' : '1';
+    nextBtn.style.opacity = current === total - 1 ? '0.3' : '1';
+  }
+
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Touch / swipe
+  let startX = 0, startY = 0, dragging = false;
+
+  const viewer = document.getElementById('viewer');
+  viewer.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    dragging = true;
+  }, { passive: true });
+
+  viewer.addEventListener('touchend', e => {
+    if (!dragging) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
+      dx < 0 ? goTo(current + 1) : goTo(current - 1);
+    }
+    dragging = false;
+  }, { passive: true });
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(current - 1);
+  });
+
+  // Init
+  goTo(0);
+})();
+</script>
+</body>
+</html>
